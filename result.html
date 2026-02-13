@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Recognition Result - Face Intelligence</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script defer src="./auth.js"></script>
+    <script defer src="./result.js"></script>
+  </head>
+  <body>
+    <div class="decorative-circle circle-pink"></div>
+    <div class="decorative-circle circle-orange"></div>
+    <div class="decorative-circle circle-green"></div>
+
+    <div class="landing-container">
+      <header class="main-header">
+        <div class="logo-section">
+          <div class="logo-text-block">
+            <div class="logo-main-title">Adarsh &amp; Ansh</div>
+            <div class="logo-subtitle">Face Intelligence Partners</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="header-clock">
+            <span class="clock-label">Clock</span>
+            <span class="clock-time" id="clock-time">--:--:--</span>
+          </div>
+          <div id="auth-buttons" style="display: flex; gap: 12px; align-items: center;">
+            <a href="./login.html" class="login-btn">Login</a>
+            <a href="./register.html" class="register-btn">Register</a>
+          </div>
+          <div id="user-info" style="display: none;">
+            <span id="user-name-display" style="margin-right: 12px; color: #1e40af; font-weight: 600;"></span>
+            <button id="header-logout-btn" class="secondary" style="padding: 8px 16px; font-size: 13px;">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <main style="margin-top: 40px;">
+        <section class="hero-section" style="margin-bottom: 40px; padding-top: 0;">
+          <h1 class="hero-title">Recognition Summary</h1>
+          <p class="hero-description" id="result-subtitle">
+            Reviewing your latest face recognition attempt.
+          </p>
+        </section>
+
+        <section class="stats-section">
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-icon-wrapper">
+                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+              <div class="stat-content-wrapper">
+                <div class="stat-number" id="result-status">--</div>
+                <div class="stat-label">Result</div>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon-wrapper">
+                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 6v6l4 2"></path>
+                </svg>
+              </div>
+              <div class="stat-content-wrapper">
+                <div class="stat-number" id="result-confidence">--</div>
+                <div class="stat-label">Confidence</div>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon-wrapper">
+                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 3h18"></path>
+                  <path d="M3 9h18"></path>
+                  <path d="M3 15h10"></path>
+                </svg>
+              </div>
+              <div class="stat-content-wrapper">
+                <div class="stat-number" id="result-attempts">0</div>
+                <div class="stat-label">Attempts in Session</div>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon-wrapper">
+                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </div>
+              <div class="stat-content-wrapper">
+                <div class="stat-number" id="result-time">--</div>
+                <div class="stat-label">When It Happened</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="services-section" style="margin-top: 40px;">
+          <h2 class="services-title">Next Actions</h2>
+          <div class="hero-buttons" style="margin-top: 24px;">
+            
+            <button class="btn-secondary" id="try-again">Run Face Recognition Again</button>
+            <a href="./index.html" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Back to Home</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
+

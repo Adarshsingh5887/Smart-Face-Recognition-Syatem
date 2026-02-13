@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Face Recognition App - AI Powered Recognition</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script defer src="./auth.js"></script>
+    <script defer src="./script.js"></script>
+  </head>
+  <body>
+    <!-- Decorative colored circles -->
+    <div class="decorative-circle circle-pink"></div>
+    <div class="decorative-circle circle-orange"></div>
+    <div class="decorative-circle circle-green"></div>
+
+    <div class="landing-container">
+      <!-- Header -->
+      <header class="main-header">
+        <div class="logo-section">
+          <div class="logo-text-block">
+            <div class="logo-main-title">Adarsh &amp; Ansh</div>
+            <div class="logo-subtitle">Face Intelligence Partners</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div id="auth-buttons" style="display: flex; gap: 12px; align-items: center;">
+            <a href="./login.html" class="login-btn">Login</a>
+            <a href="./register.html" class="register-btn">Register</a>
+          </div>
+          <div id="user-info" style="display: none;">
+            <span id="user-name-display" style="margin-right: 12px; color: #1e40af; font-weight: 600;"></span>
+            <button id="header-logout-btn" class="secondary" style="padding: 8px 16px; font-size: 13px;">Logout</button>
+          </div>
+          <div class="header-right-group">
+            <!-- Indian Standard Time - right side clock box only -->
+            <div class="header-clock header-clock-ist" id="header-clock">
+              <span class="clock-label">IST</span>
+              <span class="clock-time" id="clock-time">--:--:--</span>
+            </div>
+            <!-- Call: click to see numbers + Contact Us -->
+            <div class="call-trigger-wrap">
+              <button type="button" class="icon-btn call-trigger" id="call-trigger" aria-label="Call us">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </button>
+              <div class="call-popover" id="call-popover">
+                <div class="call-numbers">
+                  <a href="tel:8005067042" class="call-number">8005067042</a>
+                  <span class="call-sep">/</span>
+                  <a href="tel:7607180471" class="call-number">7607180471</a>
+                </div>
+                <a href="./contact.html" class="contact-us-link">Contact Us</a>
+              </div>
+            </div>
+            <!-- 3-dot menu -->
+            <div class="menu-trigger-wrap">
+              <button type="button" class="icon-btn menu-trigger" id="menu-trigger" aria-label="Menu">
+                <svg class="icon menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="3" y1="12" x2="21" y2="12"></line>
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+              </button>
+              <nav class="menu-dropdown" id="menu-dropdown">
+                <a href="./introduction.html">Introduction</a>
+                <a href="./about.html">About Us</a>
+                <a href="./services-page.html">Our Services</a>
+                <a href="./faq.html">FAQ</a>
+                <a href="./contact.html">Contact</a>
+                <a href="./privacy.html">Privacy &amp; Security</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Welcome / Introduction strip -->
+      <section class="welcome-section">
+        <p class="welcome-text">
+          Welcome to <strong>Adarsh &amp; Ansh — Face Intelligence Partners</strong>. We provide secure, fast, and accurate face recognition for authentication and identity verification. Our platform uses advanced AI to deliver a seamless experience. Explore our services below or try face recognition to get started.
+        </p>
+      </section>
+
+      <!-- Stats Section -->
+      <section class="stats-section">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-icon-wrapper">
+              <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <div class="stat-content-wrapper">
+              <div class="stat-number" id="total-users">1,234</div>
+              <div class="stat-label">Active Users</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon-wrapper">
+              <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <div class="stat-content-wrapper">
+              <div class="stat-number" id="total-scans">45,678</div>
+              <div class="stat-label">Face Scans</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon-wrapper">
+              <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+            </div>
+            <div class="stat-content-wrapper">
+              <div class="stat-number" id="success-rate">99.8%</div>
+              <div class="stat-label">Success Rate</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon-wrapper">
+              <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 6v6l4 2"></path>
+              </svg>
+            </div>
+            <div class="stat-content-wrapper">
+              <div class="stat-number" id="avg-time">0.3s</div>
+              <div class="stat-label">Avg Recognition</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <h1 class="hero-title">AI Face Recognition</h1>
+        <p class="hero-description">
+          Advanced face detection and recognition powered by machine learning. 
+          Real-time identification, secure authentication, and intelligent analysis. 
+          Unlimited Recognition, Fast Processing.
+        </p>
+        <p class="hero-subtext">
+          Trusted for secure login, access control, and identity verification. Register once with your face and enjoy quick, contactless authentication every time.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn-primary" id="start-recognition-main">Try Face Recognition</button>
+          <button class="btn-secondary" id="watch-video">
+            <svg class="play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span>Video</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section class="services-section">
+        <h2 class="services-title">Other Recognition Services</h2>
+        <div class="services-grid">
+          <div class="service-card" data-service-id="face-detection">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <div class="service-content">
+              <h3 class="service-title">Face Detection</h3>
+              <p class="service-description">Real-time face detection from images and video streams. High accuracy detection.</p>
+            </div>
+          </div>
+
+          <div class="service-card" data-service-id="facial-analysis">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <div class="service-content">
+              <h3 class="service-title">Facial Analysis</h3>
+              <p class="service-description">Detailed facial feature analysis including age, gender, and emotion recognition.</p>
+            </div>
+          </div>
+
+          <div class="service-card" data-service-id="secure-auth">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+            <div class="service-content">
+              <h3 class="service-title">Secure Authentication</h3>
+              <p class="service-description">Use face recognition for secure login and access control. Enterprise-grade security.</p>
+            </div>
+          </div>
+
+          <div class="service-card" data-service-id="live-recognition">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+            <div class="service-content">
+              <h3 class="service-title">Live Recognition</h3>
+              <p class="service-description">Real-time face recognition from live camera feeds. Instant identification.</p>
+            </div>
+          </div>
+
+          <div class="service-card" data-service-id="api-integration">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            <div class="service-content">
+              <h3 class="service-title">API Integration</h3>
+              <p class="service-description">Easy API integration for your applications. RESTful endpoints and SDKs available.</p>
+            </div>
+          </div>
+
+          <div class="service-card" data-service-id="bulk-processing">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <div class="service-content">
+              <h3 class="service-title">Bulk Processing</h3>
+              <p class="service-description">Process thousands of images at once. Batch recognition with detailed reports.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Face Recognition Modal -->
+      <div id="recognition-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2>Face Recognition</h2>
+            <div class="badge" id="user-badge">Guest Session</div>
+            <button class="close-btn" id="close-modal">&times;</button>
+          </div>
+          <div class="recognition-container">
+            <div class="video-wrapper">
+              <video id="video" autoplay muted playsinline></video>
+              <canvas id="overlay" class="overlay"></canvas>
+              <div class="scan-overlay" id="scan-overlay">
+                <div class="scan-line"></div>
+                <div class="scan-corners scan-corner-tl"></div>
+                <div class="scan-corners scan-corner-tr"></div>
+                <div class="scan-corners scan-corner-bl"></div>
+                <div class="scan-corners scan-corner-br"></div>
+              </div>
+            </div>
+            <div id="camera-error" class="mt center" style="color:#dc2626; display:none;"></div>
+            <div class="scan-status-row">
+              <span id="scan-status">Ready. Enable camera to begin.</span>
+            </div>
+            <div class="live-metrics-row">
+              <div class="metric-card">
+                <div class="metric-label">Live Confidence</div>
+                <div class="metric-value" id="live-confidence">--</div>
+                <div class="metric-subtext">How closely your face matches</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Attempts</div>
+                <div class="metric-value" id="live-attempts">0</div>
+                <div class="metric-subtext">Number of recent tries</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Warnings</div>
+                <div class="metric-value" id="live-warnings">0</div>
+                <div class="metric-subtext">Security protection in action</div>
+              </div>
+            </div>
+            <div class="toolbar">
+              <button id="start-camera">Enable Camera</button>
+              <button id="start-recognition" disabled>Start Recognition</button>
+              <button id="stop-recognition" class="secondary" disabled>Stop Recognition</button>
+              <button id="logout-btn" class="secondary">Logout</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service Detail Modal -->
+      <div id="service-detail-modal" class="modal service-detail-modal" style="display: none;">
+        <div class="modal-content service-detail-content">
+          <div class="modal-header">
+            <h2 id="service-detail-title">Service Detail</h2>
+            <button class="close-btn" id="service-detail-close">&times;</button>
+          </div>
+          <div id="service-detail-body" class="service-detail-body">
+            <!-- Filled dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
